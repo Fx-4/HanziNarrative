@@ -15,13 +15,13 @@ export function Toaster() {
         },
         success: {
           iconTheme: {
-            primary: "#10b981",
+            primary: "#16a34a",
             secondary: "#fff",
           },
         },
         error: {
           iconTheme: {
-            primary: "#ef4444",
+            primary: "#dc2626",
             secondary: "#fff",
           },
         },
