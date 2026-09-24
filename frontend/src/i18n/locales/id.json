@@ -89,7 +89,7 @@
     "hero": {
       "headline1":    "Kuasai Bahasa",
       "headline2":    "Mandarin lewat cerita",
-      "sub":          "AI menghasilkan cerita imersif yang disesuaikan dengan level HSK kamu agar kosakata mudah diingat melalui konteks — bukan hafalan. Gratis selamanya.",
+      "sub":          "AI menghasilkan cerita imersif yang disesuaikan dengan level HSK kamu, agar kosakata mudah diingat melalui konteks. Gratis selamanya.",
       "ctaPrimary":   "Mulai belajar gratis",
       "ctaSecondary": "Lihat cara kerjanya",
       "trust":        "Tanpa kartu kredit · Tanpa iklan · HSK 1–6 lengkap"
@@ -118,15 +118,15 @@
       "pillars": {
         "contextBeatsIsolation": {
           "title": "Konteks mengalahkan isolasi",
-          "desc":  "Otak kamu mengingat kata 3× lebih baik ketika muncul dalam cerita bermakna, bukan daftar yang terpisah-pisah."
+          "desc":  "Otak kamu mengingat kata 3× lebih baik ketika muncul dalam cerita bermakna dibanding daftar yang terpisah-pisah."
         },
         "calibratedToLevel": {
           "title": "Disesuaikan dengan levelmu",
-          "desc":  "Setiap cerita AI hanya menggunakan kosakata yang sedang kamu pelajari — selalu menantang tapi tidak membebani."
+          "desc":  "Setiap cerita AI hanya menggunakan kosakata yang sedang kamu pelajari, jadi tingkat kesulitannya selalu pas."
         },
         "reinforcedWithQuizzes": {
           "title": "Diperkuat dengan kuis",
-          "desc":  "Setiap cerita diakhiri dengan pertanyaan pemahaman. Kamu tidak hanya membaca — tapi aktif mengingat dan menerapkan."
+          "desc":  "Setiap cerita diakhiri dengan pertanyaan pemahaman, jadi kamu benar-benar mengingat dan menerapkan yang baru dibaca."
         }
       },
       "table": {
@@ -140,14 +140,14 @@
     },
     "features": {
       "title": "Semua yang kamu butuhkan untuk mencapai HSK 6",
-      "sub":   "Satu platform, semua alat — dari kosakata pemula hingga kelancaran tingkat lanjut.",
+      "sub":   "Satu platform, semua alat, dari kosakata pemula hingga kelancaran tingkat lanjut.",
       "items": {
-        "aiStories":     { "title": "Cerita Buatan AI",        "desc": "Gemini AI menciptakan narasi imersif yang disesuaikan dengan level HSK kamu — kosakata hadir dalam konteks bermakna, bukan flashcard terpisah." },
+        "aiStories":     { "title": "Cerita Buatan AI",        "desc": "Gemini AI menciptakan narasi imersif yang disesuaikan dengan level HSK kamu, jadi kosakata hadir dalam konteks bermakna, bukan di flashcard terpisah." },
         "vocabulary":    { "title": "Kosakata HSK 1–6",        "desc": "3.500+ kata terorganisir per level dengan pinyin, nada, definisi, audio, dan gambar. Seluruh perjalanan HSK kamu dalam satu tempat." },
-        "srs":           { "title": "Pengulangan Terjadwal",   "desc": "Algoritma SRS kami menampilkan kata yang terlupakan pada waktu yang tepat — sehingga kamu mengingat lebih banyak dengan waktu ulasan lebih sedikit." },
+        "srs":           { "title": "Pengulangan Terjadwal",   "desc": "Algoritma SRS kami menampilkan kata yang terlupakan pada waktu yang tepat, sehingga kamu mengingat lebih banyak dengan waktu ulasan lebih sedikit." },
         "gamification":  { "title": "Gamifikasi",              "desc": "Kumpulkan XP, jaga streak harian, naiki papan peringkat, dan buka lencana pencapaian saat kamu menguasai setiap level HSK." },
-        "speaking":      { "title": "Berbicara & Mendengarkan","desc": "Pelatih nada, dikte, dan latihan pengucapan. Nada bahasa Mandarin itu sulit — kami berikan alat khusus untuk menguasainya." },
-        "practiceModes": { "title": "10+ Mode Latihan",        "desc": "Flashcard, mengetik, menulis kuas, kuis, susun kalimat, permainan mencocokkan, simulasi ujian HSK — semua dalam satu aplikasi." }
+        "speaking":      { "title": "Berbicara & Mendengarkan","desc": "Pelatih nada, dikte, dan latihan pengucapan. Nada bahasa Mandarin itu sulit, jadi kami berikan alat khusus untuk menguasainya." },
+        "practiceModes": { "title": "10+ Mode Latihan",        "desc": "Flashcard, mengetik, menulis kuas, kuis, susun kalimat, permainan mencocokkan, dan simulasi ujian HSK, semua dalam satu aplikasi." }
       }
     },
     "pricing": {
@@ -292,10 +292,10 @@
   "about": {
     "back":         "Kembali ke aplikasi",
     "role":         "Builder · Mahasiswa · Penggemar Bahasa Mandarin",
-    "bio":          "Saya mahasiswa yang membangun HanziNarrative sebagai proyek belajar mandiri — menggabungkan passion belajar bahasa Mandarin dengan keinginan membuat aplikasi yang benar-benar bermanfaat. Setiap fitur di sini lahir dari pengalaman belajar saya sendiri.",
+    "bio":          "Saya mahasiswa yang membangun HanziNarrative sebagai proyek belajar mandiri, menggabungkan passion belajar bahasa Mandarin dengan keinginan membuat aplikasi yang benar-benar bermanfaat. Setiap fitur di sini lahir dari pengalaman belajar saya sendiri.",
     "projectTitle": "Tentang HanziNarrative",
-    "projectP1":    "HanziNarrative adalah aplikasi belajar Mandarin berbasis HSK level 1–6 yang dibangun dengan pendekatan storytelling — belajar kosakata dan tata bahasa lewat cerita interaktif, bukan hafalan membosankan.",
-    "projectP2":    "Fitur mencakup flashcard spaced repetition, penulisan karakter, latihan typing pinyin, AI conversation, battle mode multiplayer, gamification dengan XP & badge, dan banyak lagi — semua dalam satu platform.",
+    "projectP1":    "HanziNarrative adalah aplikasi belajar Mandarin berbasis HSK level 1–6 yang dibangun dengan pendekatan storytelling: belajar kosakata dan tata bahasa lewat cerita interaktif, bukan hafalan.",
+    "projectP2":    "Fitur mencakup flashcard spaced repetition, penulisan karakter, latihan typing pinyin, AI conversation, battle mode multiplayer, dan gamification dengan XP & badge, semua dalam satu platform.",
     "techTitle":    "Tech Stack",
     "techHint":     "Arahkan kursor atau tap badge untuk lihat alasan pemilihannya",
     "contactTitle": "Hubungi Saya",

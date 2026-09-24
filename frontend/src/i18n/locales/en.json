@@ -89,7 +89,7 @@
     "hero": {
       "headline1":    "Master Chinese",
       "headline2":    "through stories",
-      "sub":          "AI generates immersive stories calibrated to your HSK level so vocabulary sticks through context — not rote memorization. Free forever.",
+      "sub":          "AI generates immersive stories calibrated to your HSK level, so vocabulary sticks through context. Free forever.",
       "ctaPrimary":   "Start learning for free",
       "ctaSecondary": "See how it works",
       "trust":        "No credit card · No ads · HSK 1–6 included"
@@ -118,15 +118,15 @@
       "pillars": {
         "contextBeatsIsolation": {
           "title": "Context beats isolation",
-          "desc":  "Your brain retains words 3× better when they appear in meaningful stories, not disconnected lists."
+          "desc":  "Your brain retains words 3× better when they appear in meaningful stories than in disconnected lists."
         },
         "calibratedToLevel": {
           "title": "Calibrated to your level",
-          "desc":  "Every AI story uses only vocabulary you're learning — so it's always challenging but never overwhelming."
+          "desc":  "Every AI story uses only vocabulary you're learning, so the difficulty stays matched to where you are."
         },
         "reinforcedWithQuizzes": {
           "title": "Reinforced with quizzes",
-          "desc":  "Each story ends with comprehension questions. You don't just read — you actively recall and apply."
+          "desc":  "Each story ends with comprehension questions, so you recall and apply what you just read."
         }
       },
       "table": {
@@ -140,14 +140,14 @@
     },
     "features": {
       "title": "Everything you need to reach HSK 6",
-      "sub":   "One platform, every tool — from beginner vocabulary to advanced fluency.",
+      "sub":   "One platform, every tool, from beginner vocabulary to advanced fluency.",
       "items": {
-        "aiStories":     { "title": "AI-Generated Stories",  "desc": "Gemini AI crafts immersive narratives calibrated to your HSK level — vocabulary lands in meaningful context, not isolated flashcards." },
+        "aiStories":     { "title": "AI-Generated Stories",  "desc": "Gemini AI crafts immersive narratives calibrated to your HSK level, so vocabulary lands in meaningful context instead of on flashcards." },
         "vocabulary":    { "title": "HSK 1–6 Vocabulary",    "desc": "3,500+ words organized by level with pinyin, tones, definitions, audio, and images. Your entire HSK journey in one place." },
-        "srs":           { "title": "Spaced Repetition",     "desc": "Our SRS algorithm surfaces forgotten words at exactly the right moment — so you remember more with less review time." },
+        "srs":           { "title": "Spaced Repetition",     "desc": "Our SRS algorithm surfaces forgotten words at exactly the right moment, so you remember more with less review time." },
         "gamification":  { "title": "Gamification",          "desc": "Earn XP, maintain daily streaks, climb the leaderboard, and unlock achievement badges as you master each HSK level." },
-        "speaking":      { "title": "Speaking & Listening",  "desc": "Tone trainer, dictation, and pronunciation practice. Chinese tones are hard — we give you dedicated tools to master them." },
-        "practiceModes": { "title": "10+ Practice Modes",    "desc": "Flashcards, typing, writing strokes, quizzes, sentence builder, matching game, mock HSK exam — all in one app." }
+        "speaking":      { "title": "Speaking & Listening",  "desc": "Tone trainer, dictation, and pronunciation practice. Chinese tones are hard, so we give you dedicated tools to master them." },
+        "practiceModes": { "title": "10+ Practice Modes",    "desc": "Flashcards, typing, writing strokes, quizzes, sentence builder, matching game, and a mock HSK exam, all in one app." }
       }
     },
     "pricing": {
@@ -292,10 +292,10 @@
   "about": {
     "back":         "Back to app",
     "role":         "Builder · Student · Chinese Language Enthusiast",
-    "bio":          "I'm a student who built HanziNarrative as a self-learning project — combining a passion for learning Mandarin with the desire to build something genuinely useful. Every feature here grew out of my own learning experience.",
+    "bio":          "I'm a student who built HanziNarrative as a self-learning project, combining a passion for learning Mandarin with the desire to build something genuinely useful. Every feature here grew out of my own learning experience.",
     "projectTitle": "About HanziNarrative",
-    "projectP1":    "HanziNarrative is an HSK 1–6 Mandarin learning app built around storytelling — you learn vocabulary and grammar through interactive stories, not boring rote memorization.",
-    "projectP2":    "Features include spaced-repetition flashcards, character writing, pinyin typing practice, AI conversation, multiplayer battle mode, gamification with XP & badges, and much more — all in one platform.",
+    "projectP1":    "HanziNarrative is an HSK 1–6 Mandarin learning app built around storytelling: you learn vocabulary and grammar through interactive stories instead of rote memorization.",
+    "projectP2":    "Features include spaced-repetition flashcards, character writing, pinyin typing practice, AI conversation, multiplayer battle mode, and gamification with XP and badges, all in one platform.",
     "techTitle":    "Tech Stack",
     "techHint":     "Hover or tap a badge to see why it was chosen",
     "contactTitle": "Get in Touch",
