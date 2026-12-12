@@ -24,6 +24,7 @@ import TonedPinyin from '@/components/TonedPinyin'
 import HanziBreakdown from '@/components/HanziBreakdown'
 import GiphyAttribution from '@/components/GiphyAttribution'
 import { playFeedback } from '@/utils/feedbackSfx'
+import { ContextTabs, StrokeToggle, FactCard, OrderCard, buildOrder, OrderData } from '@/components/learning/SessionExtras'
 
 const learningSessionLogger = createLogger('LearningSession')
 
@@ -35,7 +36,9 @@ type StepMCQ = { kind: 'mcq'; question: string; promptZh?: string; options: stri
 type StepMatch = { kind: 'match'; pairs: { zh: string; en: string }[] }
 type StepFill = { kind: 'fill'; fb: FillBlank; retry?: boolean }
 type StepListen = { kind: 'listen'; zh: string; py: string; en: string; options: string[]; correct: number; retry?: boolean }
-type Step = StepIntro | StepGrammar | StepMCQ | StepMatch | StepFill | StepListen
+type StepFact = { kind: 'fact'; text: string }
+type StepOrder = { kind: 'order'; data: OrderData; retry?: boolean }
+type Step = StepIntro | StepGrammar | StepMCQ | StepMatch | StepFill | StepListen | StepFact | StepOrder
 
 // ── Session save / resume ─────────────────────────────────────────────────────
 const SESSION_SAVE_TTL = 2 * 60 * 60 * 1000 // 2 hours
@@ -129,7 +132,8 @@ function listenFromWord(word: Word, pool: Word[]): StepListen {
  * Retry copy with RESHUFFLED options — without this the learner can pass the
  * retry by remembering the position of the answer instead of the answer itself.
  */
-function reshuffledRetry(step: StepMCQ | StepFill | StepListen): Step {
+function reshuffledRetry(step: StepMCQ | StepFill | StepListen | StepOrder): Step {
+  if (step.kind === 'order') return { ...step, retry: true, data: { ...step.data, tiles: shuffle(step.data.tiles) } }
   if (step.kind === 'fill') {
     const correctText = step.fb.options[step.fb.correct]
     const options = shuffle(step.fb.options)
@@ -140,14 +144,25 @@ function reshuffledRetry(step: StepMCQ | StepFill | StepListen): Step {
   return { ...step, retry: true, options, correct: options.indexOf(correctText) }
 }
 
+// Tile dictionary for sentence ordering: every word across all levels, plus common function words
+const ALL_VOCAB = new Set([...ALL_UNITS.flatMap(u => u.sessions.flatMap(s => (s.words ?? []).map(w => w.zh))), '什么', '知道'])
+
 function generateSteps(
   type: string,
   words?: Word[],
   grammarPoints?: GrammarPoint[],
   practicePool?: Word[],
   reviewPool?: Word[],
+  culturalNote?: string,
 ): Step[] {
   const steps: Step[] = []
+  const orderFrom = (sentences: { zh: string; py: string; en: string }[]) => {
+    for (const sen of shuffle(sentences)) {
+      const data = buildOrder(sen, ALL_VOCAB)
+      if (data) return { kind: 'order', data } as StepOrder
+    }
+    return null
+  }
 
   if (type === 'vocab' && words && words.length > 0) {
     const batchSize = 4
@@ -168,8 +183,12 @@ function generateSteps(
       // Delayed retrieval: quiz the PREVIOUS batch after the new intros, so
       // answers come from memory instead of the card the user just saw
       if (bi > 0) pushTests(batches[bi - 1])
+      // Mid-session breather: the unit's cultural note after the first batch
+      if (bi === 0 && culturalNote) steps.push({ kind: 'fact', text: culturalNote })
     })
     pushTests(batches[batches.length - 1])
+    const order = orderFrom(words.flatMap(w => w.contexts ?? (w.example ? [w.example] : [])))
+    if (order) steps.push(order)
 
     // Final match (up to 5 pairs)
     const matchWords = shuffle(words).slice(0, Math.min(5, words.length))
@@ -180,6 +199,8 @@ function generateSteps(
     grammarPoints.forEach(gp => {
       steps.push({ kind: 'grammar', point: gp })
       gp.fillBlanks.forEach(fb => steps.push({ kind: 'fill', fb }))
+      const order = orderFrom(gp.examples)
+      if (order) steps.push(order)
     })
   }
 
@@ -358,8 +379,10 @@ function IntroCard({ step, onNext, imageUrl, example }: {
         )}
       </AnimatePresence>
 
+      <StrokeToggle word={step.word.zh} />
+
       {/* Usage in context */}
-      {example && (
+      {step.word.contexts?.length ? <ContextTabs contexts={step.word.contexts} /> : example && (
         <div className="w-full max-w-xs bg-primary-50/60 dark:bg-primary-950/30 border border-primary-100 dark:border-primary-900/40 rounded-2xl p-3.5 text-left">
           <div className="flex items-center justify-between mb-1">
             <p className="text-[10px] font-bold text-primary-500 uppercase tracking-widest">{t('session.inContext')}</p>
@@ -890,7 +913,7 @@ export default function LearningSession() {
           .slice(Math.max(0, unitIdx - 2), unitIdx)
           .flatMap(u => u.sessions.flatMap(s => s.words ?? []))
       : []
-    const generated = generateSteps(session.type, session.words, session.grammarPoints, practicePool, reviewPool)
+    const generated = generateSteps(session.type, session.words, session.grammarPoints, practicePool, reviewPool, unit.culturalNote)
     setSteps(generated)
     resultsRef.current = {}
     setCombo(0)
@@ -1011,7 +1034,7 @@ export default function LearningSession() {
    */
   const handleAnswer = useCallback((step: Step, ok: boolean) => {
     playFeedback(ok)
-    const gradable = step.kind === 'mcq' || step.kind === 'fill' || step.kind === 'listen'
+    const gradable = step.kind === 'mcq' || step.kind === 'fill' || step.kind === 'listen' || step.kind === 'order'
     const isRetry = gradable && step.retry === true
     if (!isRetry) {
       if (ok) {
@@ -1458,7 +1481,7 @@ export default function LearningSession() {
               transition={{ type: 'spring', stiffness: 400, damping: 15 }}
               className="text-xs font-extrabold text-amber-500 whitespace-nowrap"
             >
-              🔥{combo}
+              🔥{combo}{combo % 5 === 0 && <span className="ml-1">{t('session.comboStreak', { n: combo })}</span>}
             </motion.span>
           )}
         </AnimatePresence>
@@ -1487,6 +1510,8 @@ export default function LearningSession() {
           {step?.kind === 'listen'  && <ListenCard  step={step} onCorrect={() => handleAnswer(step, true)} onWrong={() => handleAnswer(step, false)} />}
           {step?.kind === 'match'   && <MatchCard   step={step} onNext={goNext} onHit={onMatchHit} onMiss={onMatchMiss} />}
           {step?.kind === 'fill'    && <FillCard    step={step} onCorrect={() => handleAnswer(step, true)} onWrong={() => handleAnswer(step, false)} />}
+          {step?.kind === 'fact'    && <FactCard text={step.text} onNext={goNext} />}
+          {step?.kind === 'order'   && <OrderCard data={step.data} onCorrect={() => handleAnswer(step, true)} onWrong={() => handleAnswer(step, false)} />}
         </div>
       </AnimatePresence>
     </div>

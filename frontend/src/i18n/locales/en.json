@@ -1460,6 +1460,13 @@
     }
   },
   "session": {
+    "howToWrite":     "How to write it",
+    "didYouKnow":     "Did you know?",
+    "orderTitle":     "Tap the tiles to build the sentence",
+    "orderCheck":     "Check",
+    "orderReset":     "Clear",
+    "playExample":    "Play sentence",
+    "comboStreak":    "{{n}} in a row!",
     "continue":       "Continue",
     "gotIt":          "Got it!",
     "grammar":        "Grammar",

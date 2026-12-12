@@ -14,6 +14,9 @@
  *   hsk2.ts  — HSK 2 (6 units, 30 sessions)
  */
 
+/** One sentence in a named situation, e.g. { label: '🏫 Sekolah', ... } */
+export interface WordContext { label: string; zh: string; py: string; en: string }
+
 export interface Word {
   zh: string   // simplified Chinese
   py: string   // pinyin with tone marks
@@ -23,6 +26,8 @@ export interface Word {
   example?: { zh: string; py: string; en: string }
   /** "Why" cultural explanation (e.g. why 喂 is phone-only) — rendered as a fun-fact box */
   funFact?: string
+  /** Same word in several situations — rendered as tabs, replaces `example` */
+  contexts?: WordContext[]
 }
 
 export interface FillBlank {

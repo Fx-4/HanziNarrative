@@ -1460,6 +1460,13 @@
     }
   },
   "session": {
+    "howToWrite":     "Cara menulis",
+    "didYouKnow":     "Tahukah kamu?",
+    "orderTitle":     "Tap kotak untuk menyusun kalimat",
+    "orderCheck":     "Cek",
+    "orderReset":     "Ulangi",
+    "playExample":    "Putar kalimat",
+    "comboStreak":    "{{n}} beruntun!",
     "continue":       "Lanjut",
     "gotIt":          "Mengerti!",
     "grammar":        "Tata Bahasa",
